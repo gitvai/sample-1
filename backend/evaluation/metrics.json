@@ -1,0 +1,23 @@
+{
+    "regression": {
+        "mae": 2.171,
+        "rmse": 2.8073,
+        "r2_score": 0.9658
+    },
+    "classification": {
+        "accuracy": 0.9833,
+        "precision": 0.9831,
+        "recall": 1.0,
+        "f1_score": 0.9915,
+        "confusion_matrix": [
+            [
+                1,
+                1
+            ],
+            [
+                0,
+                58
+            ]
+        ]
+    }
+}
