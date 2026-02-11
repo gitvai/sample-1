@@ -48,16 +48,16 @@ export default function StudentForm({ setResult }) {
     };
 
     return (
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden group max-w-xl mx-auto">
+        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-2xl relative overflow-hidden group w-full">
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                <Sparkles size={120} />
+                <Sparkles size={80} className="sm:w-[120px] sm:h-[120px]" />
             </div>
 
-            <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 text-white">
                 Student Credentials
             </h2>
 
-            <form onSubmit={submitData} className="space-y-6">
+            <form onSubmit={submitData} className="space-y-4 sm:space-y-6">
                 {/* Full Name */}
                 <div>
                     <label className="block text-xs font-bold text-indigo-400 uppercase tracking-widest mb-2">
@@ -70,19 +70,19 @@ export default function StudentForm({ setResult }) {
                         placeholder="Enter full name"
                         onChange={handleChange}
                         value={form.student_name}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 transition-all outline-none"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:ring-2 focus:ring-indigo-500 transition-all outline-none"
                     />
                 </div>
 
                 {/* Regular Fields */}
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {regularFields.map((key) => (
                         <div key={key}>
-                            <label className="flex justify-between items-center mb-2">
+                            <label className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 mb-2">
                                 <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
                                     {key.replace("_", " ")}
                                 </span>
-                                <span className="text-[10px] font-mono text-indigo-400 opacity-60">
+                                <span className="text-[9px] sm:text-[10px] font-mono text-indigo-400 opacity-60">
                                     {limits[key]}
                                 </span>
                             </label>
@@ -95,18 +95,18 @@ export default function StudentForm({ setResult }) {
                                 onChange={handleChange}
                                 onKeyDown={(e) => (e.key === '.' || e.key === 'e') && e.preventDefault()}
                                 value={form[key]}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 transition-all outline-none"
+                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:ring-2 focus:ring-indigo-500 transition-all outline-none"
                             />
                         </div>
                     ))}
                 </div>
 
                 {/* Internal Marks Section - Double Input */}
-                <div className="bg-slate-950/50 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <div className="bg-slate-950/50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-800 space-y-3 sm:space-y-4">
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest text-center">
                         Internal Assessment Performance
                     </label>
-                    <div className="grid grid-cols-2 gap-6 relative">
+                    <div className="grid grid-cols-2 gap-4 sm:gap-6 relative">
                         <div>
                             <span className="text-[10px] font-black text-indigo-400 uppercase tracking-tighter mb-2 block">Obtained</span>
                             <input
@@ -118,7 +118,7 @@ export default function StudentForm({ setResult }) {
                                 onChange={handleChange}
                                 onKeyDown={(e) => (e.key === '.' || e.key === 'e') && e.preventDefault()}
                                 value={form.internal_marks}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-4 text-white text-center text-lg font-bold focus:ring-2 focus:ring-indigo-500 outline-none"
+                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 sm:px-4 py-3 sm:py-4 text-white text-center text-base sm:text-lg font-bold focus:ring-2 focus:ring-indigo-500 outline-none"
                             />
                         </div>
                         <div>
@@ -132,12 +132,12 @@ export default function StudentForm({ setResult }) {
                                 onChange={handleChange}
                                 onKeyDown={(e) => (e.key === '.' || e.key === 'e') && e.preventDefault()}
                                 value={form.internal_marks_total}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-4 text-slate-400 text-center text-lg font-bold focus:ring-2 focus:ring-slate-700 outline-none"
+                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 sm:px-4 py-3 sm:py-4 text-slate-400 text-center text-base sm:text-lg font-bold focus:ring-2 focus:ring-slate-700 outline-none"
                             />
                         </div>
-                        <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 text-2xl font-black text-slate-700 pointer-events-none">/</div>
+                        <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 text-xl sm:text-2xl font-black text-slate-700 pointer-events-none">/</div>
                     </div>
-                    <p className="text-[10px] text-slate-500 text-center font-medium italic">
+                    <p className="text-[9px] sm:text-[10px] text-slate-500 text-center font-medium italic">
                         "Model will automatically normalize your score to the standard 30-point baseline."
                     </p>
                 </div>
@@ -145,9 +145,9 @@ export default function StudentForm({ setResult }) {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-indigo-500/20 active:scale-95 mt-4"
+                    className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 text-white font-bold py-3 sm:py-4 rounded-xl flex items-center justify-center gap-2 sm:gap-3 transition-all shadow-xl shadow-indigo-500/20 active:scale-95 mt-4 text-sm sm:text-base"
                 >
-                    {loading ? <Loader2 className="animate-spin" /> : <Send size={20} />}
+                    {loading ? <Loader2 className="animate-spin" size={18} /> : <Send size={18} />}
                     {loading ? "Processing Analysis..." : "Run ML Engine"}
                 </button>
             </form>
