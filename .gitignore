@@ -1,0 +1,28 @@
+# Defaults
+node_modules/
+dist/
+build/
+.env
+.env.local
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Vercel
+.vercel
